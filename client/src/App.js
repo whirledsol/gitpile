@@ -6,7 +6,7 @@ import ProjectList from './components/ProjectList';
 import Project from './components/Project';
 import EditConfig from './components/EditConfig';
 import { requestConfig } from './util/requests';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AppContext from './util/AppContext';
 
 
@@ -20,9 +20,13 @@ export default function App() {
   //effects
   useEffect(() => {
     let active = true;
+    console.log('Loading app...')
     requestConfig({ setMessage }).then(value => {
-      if (active) setConfig(value);
-    });
+      if (active) {
+        console.log('Loading config', value)
+        setConfig(value);
+      }
+    })
     return () => { active = false; };
   }, []);
 
@@ -45,7 +49,7 @@ export default function App() {
   //render
   return (
     <AppContext.Provider value={contextValue}>
-      <BrowserRouter>
+      <HashRouter>
         <Title>gitpile</Title>
         <div style={backgroundStyle}>
           <MessageDialog {...message} open={message != null}/>
@@ -60,7 +64,7 @@ export default function App() {
             </Routes>
           )}
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </AppContext.Provider>
   );
 }

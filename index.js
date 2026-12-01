@@ -1,4 +1,5 @@
 const { app, BrowserWindow } = require('electron')
+const path = require('path')
 const server = require('./server/src/server.js')
 
 // Keep a global reference of the window object, or it will be closed automatically
@@ -16,9 +17,9 @@ function createWindow () {
     }
   })
 
-  const url = `file://${__dirname}/client/build/index.html`
-  console.log('Opening', url)
-  mainWindow.loadURL(url)
+  const file = path.join(__dirname, 'client', 'build', 'index.html')
+  console.log('Opening', file)
+  mainWindow.loadFile(file)
 
   mainWindow.on('closed', () => {
     mainWindow = null

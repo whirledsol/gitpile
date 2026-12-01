@@ -3,10 +3,18 @@ const path = require('path');
 
 
 
+const getConfigPath = () => {
+  //packaged electron app: config.json is copied to <app>/resources (outside the read-only asar)
+  if (process.resourcesPath) {
+    const packaged = path.join(process.resourcesPath, 'config.json');
+    if (fs.existsSync(packaged)) return packaged;
+  }
+  return path.join(global.appRoot, process.env.CONFIG_PATH);
+};
+
 const getConfig = () => {
-  const { CONFIG_PATH } = process.env;
-  console.log('getConfig',global.appRoot,CONFIG_PATH);
-  const FULL_CONFIG_PATH = path.join(global.appRoot, CONFIG_PATH);
+  const FULL_CONFIG_PATH = getConfigPath();
+  console.log('getConfig', FULL_CONFIG_PATH);
   const config = JSON.parse(fs.readFileSync(FULL_CONFIG_PATH, 'utf8'));
   return config;
 };
