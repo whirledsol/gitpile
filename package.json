@@ -1,6 +1,6 @@
 {
   "name": "gitpile",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "a multiple git repo GUI",
   "main": "index.js",
   "devDependencies": {
@@ -14,7 +14,8 @@
     "i:server": "cd server && npm i && cd ../",
     "i:all": "npm i && npm run i:client && npm run i:server",
     "dev": "concurrently --names CLIENT,SERVER \"npm run develop --prefix ./client\" \"npm run develop --prefix ./server\"",
-    "build": "npm run build --prefix ./client",
+    "version:sync": "node scripts/sync-version.js",
+    "build": "npm version:sync && npm run build --prefix ./client",
     "electron": "npm run build && electron index.js",
     "package": "npm run build && electron-packager . gitpile --platform=win32 --arch=x64 --out build --overwrite --icon=./client/public/favicon.ico --extra-resource=./config.json",
     "clean": "rimraf  ./package-lock.json && rimraf ./server/node_modules && rimraf ./server/package-lock.json && rimraf ./client/node_modules && rimraf ./client/package-lock.json"
