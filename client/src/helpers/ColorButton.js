@@ -1,19 +1,17 @@
 import React from 'react';
-import {Button } from '@material-ui/core';
-import { makeStyles } from '@material-ui/core/styles';
+import { Button } from '@mui/material';
 
-const useStyles = makeStyles({
-	root: {
-	  backgroundColor: props => props.color[800],
-	  '&:hover': {
-		backgroundColor: props => props.color[900],
-	  },
-	},
-  });
-
-const ColorButton = (p)=>{
-	const classes = useStyles(p);
-	return <Button {...p} color='inherit' className={classes.root}></Button>;
+export default function ColorButton({ color, ...props }) {
+	return (
+		<Button
+			{...props}
+			color='inherit'
+			sx={{
+				backgroundColor: color?.[800],
+				'&:hover': {
+					backgroundColor: color?.[900],
+				},
+			}}
+		></Button>
+	);
 }
-
-export default ColorButton;

@@ -1,19 +1,19 @@
 {
   "name": "gitpile",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "a multiple git repo GUI",
   "main": "index.js",
   "devDependencies": {
-    "concurrently": "^7.0.0",
-    "electron": "^16.0.6",
-    "electron-packager": "^15.4.0",
-    "rimraf": "^3.0.2"
+    "@electron/packager": "^20.3.1",
+    "concurrently": "^10.0.7",
+    "electron": "^45.5.0",
+    "rimraf": "^6.1.4"
   },
   "scripts": {
     "i:client": "cd client && npm i && cd ../",
     "i:server": "cd server && npm i && cd ../",
     "i:all": "npm i && npm run i:client && npm run i:server",
-    "develop": "concurrently --names CLIENT,SERVER \"npm run develop --prefix ./client\" \"npm run develop --prefix ./server\"",
+    "dev": "concurrently --names CLIENT,SERVER \"npm run develop --prefix ./client\" \"npm run develop --prefix ./server\"",
     "build": "npm run build --prefix ./client",
     "electron": "npm run build && electron index.js",
     "package": "npm run build && electron-packager . gitpile --platform=win32 --arch=x64 --out build --overwrite --icon=./client/public/favicon.ico",

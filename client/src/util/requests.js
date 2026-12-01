@@ -1,6 +1,11 @@
-import { dbSecure } from 'whirled-react/util/db';
+import axios from 'axios';
 
 const { REACT_APP_SERVER_ROOT } = process.env;
+
+const dbSecure = {
+	get: async (url) => (await axios.get(url)).data,
+	post: async (url, data) => (await axios.post(url, data)).data,
+};
 
 export const requestConfig = async ({ setMessage }) => {
 	try {
@@ -13,10 +18,9 @@ export const requestConfig = async ({ setMessage }) => {
 };
 
 
-export const requestIsGit = async ({params, setMessage }) => {
+export const requestIsGit = async ({params}) => {
 	const {projectKey,repoKey} = params;
 	try {
-		
 		return await dbSecure.get(`${REACT_APP_SERVER_ROOT}/git/isGit/${projectKey}/${repoKey}`);
 	}
 	catch (ex) {
@@ -28,7 +32,6 @@ export const requestIsGit = async ({params, setMessage }) => {
 export const requestStatus = async ({params, setMessage }) => {
 	const {projectKey,repoKey} = params;
 	try {
-		
 		return await dbSecure.get(`${REACT_APP_SERVER_ROOT}/git/status/${projectKey}/${repoKey}`);
 	}
 	catch (ex) {
@@ -40,7 +43,6 @@ export const requestStatus = async ({params, setMessage }) => {
 export const requestLogs = async ({params, setMessage }) => {
 	const {projectKey,repoKey} = params;
 	try {
-		
 		return await dbSecure.get(`${REACT_APP_SERVER_ROOT}/git/log/${projectKey}/${repoKey}`);
 	}
 	catch (ex) {
@@ -61,7 +63,6 @@ export const requestConsole = async ({params, setMessage }) => {
 
 export const requestPull = async ({params, setMessage }) => {
 	const {projectKey,repoKey} = params;
-	
 	try {
 		const res = await dbSecure.post(`${REACT_APP_SERVER_ROOT}/git/pull/${projectKey}/${repoKey}`);
 		if (res.severity !== 0) {
@@ -78,10 +79,7 @@ export const requestPull = async ({params, setMessage }) => {
 export const requestCommit = async ({params, setMessage }) => {
 	const {projectKey,repoKey, message} = params;
 	try {
-		const res = await dbSecure.post(`${REACT_APP_SERVER_ROOT}/git/commit/${projectKey}/${repoKey}`,
-		{
-			message:message
-		});
+		const res = await dbSecure.post(`${REACT_APP_SERVER_ROOT}/git/commit/${projectKey}/${repoKey}`, { message });
 		if (res.severity !== 0) {
 			setMessage(res);
 		}

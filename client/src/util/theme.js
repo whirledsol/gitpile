@@ -1,63 +1,73 @@
-import { createTheme } from '@material-ui/core/styles';
-import purple from '@material-ui/core/colors/purple';
-import blue  from '@material-ui/core/colors/blue';
+import { createTheme } from '@mui/material/styles';
+import { blue, purple } from '@mui/material/colors';
 import { OverpassMono } from './fonts';
-
-  
 
 const theme = createTheme({
 	palette: {
-		type: 'dark',
+		mode: 'dark',
 		primary: {
 			main: blue[300],
+			offwhite: '#ababae'
 		},
 		secondary: {
 			main: purple[300],
 		},
-		background:{
+		background: {
 			default: '#040d21',
-			paper:'#13161f'
+			paper: '#13161f'
 		}
 	},
 	typography: {
 		fontFamily: 'OverpassMono, Arial',
 	},
-	overrides: {
+	components: {
 		MuiCssBaseline: {
-			'@global': {
+			styleOverrides: {
 				'@font-face': [OverpassMono],
+			},
+		},
+		MuiCard: {
+			styleOverrides: {
+				root: {
+					margin: '1rem',
+					padding: '1rem'
+				}
 			}
 		},
-		MuiCard:{
-			root:{
-				margin:'1rem',
-				padding:'1rem'
+		MuiIcon: {
+			styleOverrides: {
+				root: {
+					width: 'auto'
+				}
 			}
 		},
-		MuiIcon:{
-			root:{
-				width: 'auto'
+		MuiDivider: {
+			styleOverrides: {
+				vertical: {
+					margin: '0 5px'
+				}
 			}
 		},
-		MuiDivider:{
-			vertical:{
-				margin:"0 5px"
+		MuiPopover: {
+			styleOverrides: {
+				paper: {
+					border: '1px solid #eee'
+				}
 			}
 		},
-		MuiPopover:{
-			paper:{
-				border: '1px solid #eee'
+		MuiToggleButton: {
+			styleOverrides: {
+				root: {
+					padding: 0,
+					textTransform: 'none'
+				}
 			}
 		},
-		MuiToggleButton:{
-			root:{
-				padding:0,
-				textTransform:'none'
-			}
-		},
-		MuiButton:{
-			root:{
-				textTransform: 'none'
+		MuiButton: {
+			styleOverrides: {
+				root: {
+					textTransform: 'none'
+				}
 			}
 		}
 	},

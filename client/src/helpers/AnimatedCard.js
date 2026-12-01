@@ -1,9 +1,15 @@
 import React,{useState} from 'react';
-import {Card  } from '@material-ui/core';
+import {Card } from '@mui/material';
 
-const AnimatedCard = (props)=>{
+export default function AnimatedCard(props) {
 	const [hover,setHover] = useState(false);
-	return (<Card onMouseOver={_=>{setHover(!hover)}}  onMouseOut={_=>{setHover(!hover)}} {...props} rasied={hover}/>)
-};
-
-export default AnimatedCard;
+	return (
+		<Card
+			{...props}
+			sx={{ width: '100%', ...props.sx }}
+			onMouseEnter={() => setHover(true)}
+			onMouseLeave={() => setHover(false)}
+			raised={hover}
+		/>
+	);
+}

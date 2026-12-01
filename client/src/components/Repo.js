@@ -3,7 +3,7 @@ import RepoView from './RepoView';
 import { requestIsGit, requestStatus, requestLogs, requestConsole, requestPull, requestCommit } from '../util/requests';
 import AppContext from '../util/AppContext';
 
-const Repo = (props) => {
+export default function Repo(props) {
 
   //props
   const { data: rawData, global = {} } = props;
@@ -22,9 +22,9 @@ const Repo = (props) => {
 
   //methods
   const onUpdate = async _ => {
-    const isGit = await requestIsGit(baseRequestProps);
-    setIsGit(isGit);
-    if (isGit) {
+    const isGitValue = await requestIsGit(baseRequestProps);
+    setIsGit(isGitValue);
+    if (isGitValue) {
       setStatus(await requestStatus(baseRequestProps));
       setLogs(await requestLogs(baseRequestProps));
     }
@@ -32,14 +32,14 @@ const Repo = (props) => {
 
   const onConsole = async _ => {
     const res = await requestConsole(baseRequestProps);
-    if (res.severity !== 0) {
+    if (res?.severity !== 0) {
       setMessage(res);
     }
   }
 
   const onPull = async _ => {
     const res = await requestPull(baseRequestProps);
-    if (res.severity !== 0) {
+    if (res?.severity !== 0) {
       setMessage(res);
     }
     else{
@@ -50,7 +50,7 @@ const Repo = (props) => {
   const onCommit = async (message) => {
     const params = { ...baseRequestProps.params, message: message };
     const res = await requestCommit({ ...baseRequestProps, params: params });
-    if (res.severity !== 0) {
+    if (res?.severity !== 0) {
       setMessage(res);
     }
     else{
@@ -59,8 +59,8 @@ const Repo = (props) => {
   };
 
   //effects
-  useEffect(async _ => {
-    await onUpdate();
+  useEffect(() => {
+    onUpdate();
   }, []);
 
   //computed
@@ -83,6 +83,4 @@ const Repo = (props) => {
     />
   );
 
-};
-
-export default Repo;
+}

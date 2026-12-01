@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
+import { CircularProgress, Box } from '@mui/material';
 import Title from './helpers/Title';
 import MessageDialog from './helpers/MessageDialog';
-import Loading from 'whirled-react/components/core/flow/Loading';
 import ProjectList from './components/ProjectList';
 import Project from './components/Project';
 import EditConfig from './components/EditConfig';
 import { requestConfig } from './util/requests';
-import { BrowserRouter, Routes, Route, Navigate  } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AppContext from './util/AppContext';
 
 
-const App = () => {
+export default function App() {
 
   //state
   const [config, setConfig] = useState(null);
@@ -18,14 +18,18 @@ const App = () => {
   const {PUBLIC_URL} = process.env;
 
   //effects
-  useEffect(async _ => {
-    setConfig(await requestConfig({ setMessage: setMessage }));
+  useEffect(() => {
+    let active = true;
+    requestConfig({ setMessage }).then(value => {
+      if (active) setConfig(value);
+    });
+    return () => { active = false; };
   }, []);
 
   //computed
   const contextValue = {
-    setMessage: setMessage,
-    config: config
+    setMessage,
+    config
   };
 
   const backgroundStyle = {
@@ -44,19 +48,19 @@ const App = () => {
       <BrowserRouter>
         <Title>gitpile</Title>
         <div style={backgroundStyle}>
-        <MessageDialog {...message} open={message != null}/>
-        <Loading enable={config == null}>
-          <Routes>
-            <Route path="/" element={<ProjectList />} />
-            <Route path="project/:projectKey" element={<Project />}/>
-            <Route path="edit" element={<EditConfig />}/>
-            <Route path="*" element={<Navigate replace to="/" />} />
-          </Routes>
-        </Loading>
+          <MessageDialog {...message} open={message != null}/>
+          {config == null ? (
+            <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}><CircularProgress /></Box>
+          ) : (
+            <Routes>
+              <Route path="/" element={<ProjectList />} />
+              <Route path="project/:projectKey" element={<Project />}/>
+              <Route path="edit" element={<EditConfig />}/>
+              <Route path="*" element={<Navigate replace to="/" />} />
+            </Routes>
+          )}
         </div>
       </BrowserRouter>
     </AppContext.Provider>
   );
 }
-
-export default App;

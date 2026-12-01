@@ -3,44 +3,44 @@ const morgan = require('morgan');
 const helmet = require('helmet');
 const path = require('path');
 const cors = require('cors');
+const dotenv = require('dotenv');
 
+const middlewares = require('./middlewares');
+const routeApi = require('./api');
+const routeGit = require('./api/git');
+const routeInterface = require('./api/interface');
 
-const server = _=>{
-	const envPath = path.join(path.resolve(__dirname),'../.env');
-	console.log('looking for .env',envPath);
-	require('dotenv').config({path:envPath});
-	const {API_VERSION} = process.env;
+const server = () => {
+  const envPath = path.join(path.resolve(__dirname), '../.env');
+  console.log('looking for .env', envPath);
+  dotenv.config({ path: envPath });
 
+  const { API_VERSION } = process.env;
+  console.log('API_VERSION',API_VERSION);
 
-	const middlewares = require('./middlewares');
+  const app = express();
 
-	const app = express();
+  global.appRoot = path.resolve(__dirname);
+  app.use(morgan('dev'));
+  app.use(helmet());
+  app.use(cors());
+  app.use(express.json());
 
-	global.appRoot = path.resolve(__dirname);
-	app.use(morgan('dev'));
-	app.use(helmet());
-	app.use(cors());
-	app.use(express.json());
+  app.use(`/api/${API_VERSION}`, routeApi);
+  app.use(`/api/${API_VERSION}/git`, routeGit);
+  app.use(`/api/${API_VERSION}/interface`, routeInterface);
 
-	const route_api = require('./api');
-	const route_git = require('./api/git');
-	const route_interface = require('./api/interface');
-	app.use(`/api/${API_VERSION}`, route_api);
-	app.use(`/api/${API_VERSION}/git`, route_git);
-	app.use(`/api/${API_VERSION}/interface`, route_interface);
+  app.use(middlewares.notFound);
+  app.use(middlewares.errorHandler);
 
-	app.use(middlewares.notFound);
-	app.use(middlewares.errorHandler);
+  const port = process.env.PORT || 5000;
+  app.listen(port, () => {
+    /* eslint-disable no-console */
+    console.log(`Listening: http://localhost:${port}`);
+    /* eslint-enable no-console */
+  });
 
-
-	const port = process.env.PORT || 5000;
-	app.listen(port, () => {
-		/* eslint-disable no-console */
-		console.log(`Listening: http://localhost:${port}`);
-		/* eslint-enable no-console */
-	});
-
-	return app;
+  return app;
 };
 
 module.exports = server;

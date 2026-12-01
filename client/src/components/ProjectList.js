@@ -1,24 +1,24 @@
 import React,{useContext} from 'react';
-import { Container, Box, Grid,Card,Typography, Link  } from '@material-ui/core';
+import { Container, Box, Grid, Typography, Link } from '@mui/material';
 import { Link as RouterLink } from "react-router-dom";
 import AppContext from '../util/AppContext';
 import AnimatedCard from '../helpers/AnimatedCard';
 
-const ProjectList = () => {
+export default function ProjectList() {
 
   const { config } = useContext(AppContext);
 
   return (
-    <Box py={4}>
+    <Box sx={{ py: 4 }}>
       <Container >
-        <Grid container>
+        <Grid container spacing={2}>
           {Object.keys(config.projects).map(key => {
             const numRepos = Object.keys(config.projects[key]).length;
-            return (<Grid item md={4}>
-              <Link component={RouterLink} to={`/project/${key}`} underline='none'> 
+            return (<Grid key={key} size={{ xs: 12, md: 4 }}>
+              <Link component={RouterLink} to={`/project/${key}`} underline='none' sx={{ display: 'block' }}>
                 <AnimatedCard>
-                  <Box mb={8}><Typography variant="h4">{key}</Typography></Box>
-                  <Box style={{textAlign:'right'}}><Typography variant="h3">{numRepos} repo{numRepos == 1 ? '' : 's'}</Typography></Box>
+                  <Box sx={{ mb: 8 }}><Typography variant="h4">{key}</Typography></Box>
+                  <Box sx={{ textAlign: 'right' }}><Typography variant="h3">{numRepos} repo{numRepos === 1 ? '' : 's'}</Typography></Box>
                 </AnimatedCard>
               </Link>
             </Grid>);
@@ -28,6 +28,4 @@ const ProjectList = () => {
       </Container>
     </Box>
   );
-};
-
-export default ProjectList;
+}

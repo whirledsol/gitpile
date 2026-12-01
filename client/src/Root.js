@@ -1,10 +1,10 @@
 
 import App from './App';
-import CssBaseline from '@material-ui/core/CssBaseline';
+import CssBaseline from '@mui/material/CssBaseline';
 import theme from './util/theme';
-import { ThemeProvider } from '@material-ui/core/styles';
+import { ThemeProvider } from '@mui/material/styles';
 
-const Root = ()  => {
+export default function Root() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
@@ -12,5 +12,3 @@ const Root = ()  => {
     </ThemeProvider>
   );
 }
-
-export default Root;

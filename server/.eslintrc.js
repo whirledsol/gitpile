@@ -1,6 +1,11 @@
 module.exports = {
     env: {
+        node: true,
         jest: true,
+    },
+    parserOptions: {
+        ecmaVersion: 2022,
+        sourceType: 'script',
     },
     extends: 'airbnb-base',
     rules: {

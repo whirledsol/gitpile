@@ -1,8 +1,7 @@
 import React,{useState, useEffect} from 'react';
-import { Container, Box, Typography, Button, Icon, TextareaAutosize } from '@material-ui/core';
-import AppContext from '../util/AppContext';
+import { Container, Box, Typography, Button, Icon, TextareaAutosize } from '@mui/material';
 
-const EditConfig = () => {
+export default function EditConfig() {
   const status = 'Under Construction. Please edit manually.';
   const [json,setJson] = useState(JSON.stringify({"Status":status}));
 
@@ -15,14 +14,12 @@ const EditConfig = () => {
   };
 
   return (
-    <Box py={4}>
+    <Box sx={{ py: 4 }}>
       <Container >
 		  <Typography variant='h4'>Edit Configuration</Typography>
-          <Box py={4}><TextareaAutosize  onChange={e=>{setJson(e.target.value)}} style={{width:'100%'}}>{json}</TextareaAutosize ></Box>
+          <Box sx={{ py: 4 }}><TextareaAutosize  onChange={e=>{setJson(e.target.value)}} style={{width:'100%'}}>{json}</TextareaAutosize ></Box>
 		  <Button variant="contained" color="primary" startIcon={<Icon className='fas fa-save' />} onClick={onSave}>Save Configuration</Button>
       </Container>
     </Box>
   );
-};
-
-export default EditConfig;
+}

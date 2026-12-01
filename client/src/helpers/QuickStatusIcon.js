@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box,Icon,Typography } from '@material-ui/core';
+import { Box,Icon,Typography } from '@mui/material';
 
 const computeQuickStatus = (data)=>{
 	const {
@@ -40,17 +40,15 @@ const computeQuickStatus = (data)=>{
 };
 
 
-const QuickStatusIcon = (props) => {
+export default function QuickStatusIcon(props) {
 
 	const [icon,status] = computeQuickStatus(props.data);
 
-	return (<Box display="flex" alignItems='center'>
+	return (<Box sx={{ display: 'flex', alignItems: 'center' }}>
 		<Box>{icon}</Box>
-		<Box mx={3}>
+		<Box sx={{ mx: 3 }}>
 			<Typography variant="overline">STATUS</Typography>
 			<Typography variant="body1">{status}</Typography>
 		</Box>
 	</Box>)
-};
-
-export default QuickStatusIcon;
+}
